@@ -23,14 +23,15 @@ npm run preview  # serve la build di produzione in locale
 Stack: Vite + React 18, JavaScript, nessuna libreria UI, nessun backend.
 Persistenza in `localStorage`: alternative scelte, settimana del blocco, peso di lavoro, registro carichi con storico.
 
-Tema arcade: sfondo nero con linee di scansione da monitor CRT, scritte, pulsanti e icone
-in verde fluo (#39ff14) con bagliore al neon. Caratteri *Press Start 2P* per titoli, etichette,
-pulsanti e numeri, *VT323* per i testi (entrambi SIL Open Font License, inclusi in
-`src/assets/fonts/` con le licenze, nessuna richiesta esterna). Icone in pixel art su griglia
-12×12, rese a multipli interi della griglia per restare nitide. Ogni tipologia di seduta ha
-la sua icona: spinta (Upper A e C), trazione (Upper B), squat (Gambe), riposo attivo, riposo
-completo, mobilità pre e post. Colori in `src/styles.js`, disegni delle icone in
-`src/components/pixelIcons.js`.
+Tema "Vice Sunset": notte tropicale al tramonto. Sfondo indaco con il bagliore del sole
+che sale dall'alto, pannelli scuri sfocati con bordo rosa, pulsanti principali col gradiente
+del tramonto (giallo → arancio → rosa neon → viola) e turchese come secondo colore per
+etichette e dettagli. Caratteri *Anton* (titoli, etichette, numeri e pulsanti, maiuscolo) e
+*Barlow* (testi), entrambi SIL Open Font License dai pacchetti npm `@fontsource`, inclusi
+nella build. Icone lineari a tratto pieno colorate col gradiente del tramonto. Ogni tipologia
+di seduta ha la sua icona: spinta (Upper A e C), trazione (Upper B), squat (Gambe), riposo
+attivo, riposo completo, mobilità pre e post. Colori e font in `src/styles.js`, icone in
+`src/components/Icon.jsx`.
 
 ## Indirizzo online
 
@@ -98,12 +99,12 @@ src/
     useAltChoices.js         scelta alternativa per sessione + esercizio
     useWeightLog.js          registro storico: ultimo valore + storico per giorno
     useWorkingWeights.js     peso di lavoro corrente, salvato a ogni modifica
-  styles.js                  oggetto S (tema arcade nero/verde fluo), colori e font
+  styles.js                  oggetto S (tema Vice Sunset), colori e font
 public/
   manifest.webmanifest, sw.js
   icon.svg · apple-touch-icon.png (180) · icon-192.png · icon-512.png · icon-maskable-512.png
-  Icona: sollevatore in pixel art con il bilanciere sopra la testa, verde fluo al neon
-  su nero con linee di scansione, come le icone dell'app.
+  Icona: poster al tramonto (sole a strisce sull'orizzonte, mare, due palme) con l'atleta
+  in controluce che alza il bilanciere sopra la testa.
   Sorgente in scripts/icon-gen.py (genera gli SVG), PNG con scripts/icon-render.mjs (Chromium/Playwright).
 docs/RAZIONALE_SCIENTIFICO.md  perché la scheda è fatta così
 reference/SaniFit_rev4.jsx     versione precedente, riferimento visivo e funzionale

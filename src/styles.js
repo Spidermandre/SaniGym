@@ -1,108 +1,121 @@
-// Tema arcade: sfondo nero, testo e pulsanti verde fluo, caratteri pixel.
-// Press Start 2P per titoli, etichette, numeri e pulsanti; VT323 per i testi lunghi.
-// Bordi netti da 2 px, angoli quasi squadrati, bagliore al neon e pulsanti con ombra piena.
+// Tema "Vice Sunset": notte tropicale sulla costa, cielo indaco e tramonto al neon.
+// Gradiente giallo → arancio → rosa → viola per pulsanti e accenti, acqua turchese
+// come secondo colore. Titoli, etichette e numeri in Anton (bastone condensato,
+// maiuscolo), testi in Barlow. Pannelli scuri semitrasparenti con bordo rosa,
+// ombre piene sotto i pulsanti come un adesivo da poster.
 
-export const FONT_ARCADE = '"Press Start 2P", ui-monospace, Menlo, monospace';
-export const FONT_BODY = '"VT323", ui-monospace, Menlo, monospace';
+export const FONT_DISPLAY = '"Anton", "Impact", "Arial Narrow", sans-serif';
+export const FONT_BODY = '"Barlow", system-ui, -apple-system, sans-serif';
 
-// Nero
-export const BG_TOP = "#000000";
-export const BG = "#000000";
-export const BG_DEEP = "#000000";
-export const BG_GRADIENT = "radial-gradient(ellipse 120% 70% at 50% 0%, #031a00 0%, #000 60%)";
+// Notte: indaco profondo, più chiaro in alto dove sale il tramonto.
+export const BG_TOP = "#1d0f3a";
+export const BG = "#0c0920";
+export const BG_DEEP = "#07051a";
+export const BG_GRADIENT = `
+  radial-gradient(ellipse 140% 55% at 50% -8%, rgba(255,120,80,.30) 0%, rgba(255,79,163,.20) 35%, rgba(123,47,247,.10) 60%, transparent 78%),
+  linear-gradient(180deg, ${BG_TOP} 0%, ${BG} 55%, ${BG_DEEP} 100%)`;
 
-// Verde fluo e varianti.
-export const ACCENT = "#39ff14";
-export const ACCENT_LIGHT = "#8cff70";
-export const ACCENT_DEEP = "#21c400";
-// Leggera smussatura verticale, come un tasto di un cabinato.
-export const ACCENT_GRAD = `linear-gradient(180deg, ${ACCENT_LIGHT} 0%, ${ACCENT} 45%, ${ACCENT_DEEP} 100%)`;
+// Rosa neon: colore principale per titoli, valori ed etichette.
+export const ACCENT = "#ff4fa3";
+export const SUN = "#ffb648";     // arancio-giallo del sole
+export const VIOLET = "#9b4dff";  // viola della sera
+export const TEAL = "#2ee6d6";    // acqua turchese, secondo colore
+export const ACCENT_LIGHT = "#ff8fc4";
+export const ACCENT_DEEP = "#c2187a";
+// Tramonto: gradiente obliquo dei pulsanti principali e dei riquadri pieni.
+export const ACCENT_GRAD = `linear-gradient(120deg, #ffd25c 0%, ${SUN} 22%, #ff7a52 45%, ${ACCENT} 70%, ${VIOLET} 100%)`;
 
-// Testo: verde chiaro per la lettura, verde fluo per titoli, valori ed etichette.
-export const T1 = "#d6ffcf";
-export const T2 = "rgba(214,255,207,.86)";
-export const T3 = "rgba(214,255,207,.72)";
-export const T4 = "rgba(214,255,207,.6)";
-// Inchiostro nero sopra i pulsanti verdi.
-export const INK = "#000000";
-// Avvisi (ultimi secondi del recupero, calo di carico): rosso arcade, distinto dal verde.
-export const WARN = "#ff3b5c";
-export const warnTint = (a) => `rgba(255,59,92,${a})`;
+// Testo: bianco rosato per la lettura.
+export const T1 = "#fff3f8";
+export const T2 = "rgba(255,236,246,.86)";
+export const T3 = "rgba(255,226,240,.72)";
+export const T4 = "rgba(255,220,236,.58)";
+// Inchiostro scuro sopra il gradiente del tramonto.
+export const INK = "#1a0826";
+// Avvisi (ultimi secondi del recupero, calo di carico): giallo, distinto dal rosa.
+export const WARN = "#ffd23f";
+export const warnTint = (a) => `rgba(255,210,63,${a})`;
 
-// Tinte verdi trasparenti riutilizzate.
-export const tint = (a) => `rgba(57,255,20,${a})`;
-// Bagliore al neon per titoli e valori.
-export const GLOW = `0 0 6px ${tint(0.55)}, 0 0 14px ${tint(0.25)}`;
+// Tinte rosa trasparenti riutilizzate.
+export const tint = (a) => `rgba(255,79,163,${a})`;
+export const tealTint = (a) => `rgba(46,230,214,${a})`;
+// Titoli: ombra netta sotto e alone rosa, come un'insegna al neon su un poster.
+export const GLOW = `0 2px 0 rgba(26,8,38,.65), 0 0 18px ${tint(0.45)}`;
 
-// Tutte le sessioni condividono il verde: le distingue l'icona di tipologia.
+// Tutte le sessioni condividono il tramonto: le distingue l'icona di tipologia.
 export const grad = () => ACCENT_GRAD;
 export const color0 = () => ACCENT;
 
 const panelBase = {
-  background: tint(0.035),
-  border: `2px solid ${tint(0.3)}`,
-  boxShadow: `0 0 16px ${tint(0.07)}, inset 0 0 20px ${tint(0.035)}`,
+  background: "linear-gradient(160deg, rgba(48,22,82,.62) 0%, rgba(18,10,44,.72) 100%)",
+  border: `1.5px solid ${tint(0.32)}`,
+  boxShadow: `0 10px 28px rgba(5,2,20,.55), inset 0 1px 0 rgba(255,255,255,.06)`,
+  backdropFilter: "blur(10px)",
+  WebkitBackdropFilter: "blur(10px)",
   color: T1,
 };
 
+const label = { fontFamily: FONT_DISPLAY, fontWeight: 400, textTransform: "uppercase", letterSpacing: ".06em" };
+
 export const S = {
-  arcade: { fontFamily: FONT_ARCADE },
-  glass: { ...panelBase, borderRadius: 6 },
+  display: { fontFamily: FONT_DISPLAY, fontWeight: 400 },
+  label,
+  glass: { ...panelBase, borderRadius: 16 },
   glassSm: {
     ...panelBase,
-    background: tint(0.03),
-    border: `2px solid ${tint(0.22)}`,
-    borderRadius: 4,
+    background: "rgba(30,14,60,.55)",
+    border: `1.5px solid ${tint(0.22)}`,
+    borderRadius: 12,
     boxShadow: "none",
   },
   pill: {
     display: "inline-flex", alignItems: "center", gap: 6,
-    padding: "5px 9px", borderRadius: 3,
-    fontFamily: FONT_ARCADE, fontSize: 9, letterSpacing: ".02em", lineHeight: 1.2,
-    background: tint(0.08), border: `2px solid ${tint(0.45)}`,
-    color: ACCENT,
+    padding: "5px 11px", borderRadius: 999,
+    ...label, fontSize: 12, letterSpacing: ".05em", lineHeight: 1.2,
+    background: tint(0.12), border: `1.5px solid ${tint(0.5)}`,
+    color: ACCENT_LIGHT,
   },
   iconBtn: {
-    width: 44, height: 44, borderRadius: 6,
-    border: `2px solid ${tint(0.55)}`, cursor: "pointer", padding: 0,
+    width: 44, height: 44, borderRadius: 12,
+    border: `1.5px solid ${tint(0.5)}`, cursor: "pointer", padding: 0,
     display: "flex", alignItems: "center", justifyContent: "center",
-    background: "#000", color: ACCENT,
-    boxShadow: `0 0 10px ${tint(0.2)}`,
+    background: "rgba(26,12,52,.8)", color: ACCENT,
+    boxShadow: `0 4px 14px rgba(5,2,20,.5)`,
   },
   btnGrad: (g = ACCENT_GRAD, ink = INK) => ({
     display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 10,
-    padding: "14px 18px", borderRadius: 4, border: "none", cursor: "pointer",
-    fontFamily: FONT_ARCADE, fontSize: 12, letterSpacing: ".02em", lineHeight: 1.3,
+    padding: "14px 20px", borderRadius: 14, border: "none", cursor: "pointer",
+    ...label, fontSize: 18, letterSpacing: ".05em", lineHeight: 1.15,
     color: ink, background: g,
-    boxShadow: `0 4px 0 #0f6b00, 0 0 22px ${tint(0.35)}`,
-    minHeight: 48, textTransform: "uppercase",
+    boxShadow: `0 4px 0 ${ACCENT_DEEP}, 0 10px 26px ${tint(0.35)}`,
+    minHeight: 48,
   }),
   btnGhost: {
     display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8,
-    padding: "10px 14px", borderRadius: 4,
-    border: `2px solid ${tint(0.6)}`, cursor: "pointer",
-    background: "#000", color: ACCENT,
-    fontFamily: FONT_ARCADE, fontSize: 10, letterSpacing: ".02em", lineHeight: 1.3,
+    padding: "10px 16px", borderRadius: 12,
+    border: `1.5px solid ${tint(0.55)}`, cursor: "pointer",
+    background: "rgba(26,12,52,.7)", color: ACCENT_LIGHT,
+    ...label, fontSize: 14, lineHeight: 1.2,
     minHeight: 44,
   },
   overlay: {
     position: "fixed", inset: 0, zIndex: 400,
     display: "flex", alignItems: "center", justifyContent: "center",
-    background: "rgba(0,0,0,.92)", padding: 20,
+    background: "rgba(7,5,26,.9)", padding: 20,
   },
   sectionLabel: {
-    fontFamily: FONT_ARCADE, fontSize: 9, textTransform: "uppercase", letterSpacing: ".06em",
-    color: ACCENT, textShadow: GLOW, marginBottom: 12,
+    ...label, fontSize: 14, letterSpacing: ".08em",
+    color: TEAL, textShadow: `0 0 12px ${tealTint(0.35)}`, marginBottom: 12,
   },
-  h1: { fontFamily: FONT_ARCADE, fontSize: 20, lineHeight: 1.3, marginBottom: 8, color: ACCENT, textShadow: GLOW },
+  h1: { ...label, fontSize: 34, lineHeight: 1.05, letterSpacing: ".02em", marginBottom: 8, color: ACCENT, textShadow: GLOW },
   page: { padding: "22px 16px 116px", overflowY: "auto" },
-  // Riquadro icona: cornice verde, fondo nero, alone leggero.
-  iconTile: (size = 44, radius = 6) => ({
-    width: size, height: size, borderRadius: Math.min(radius, 8), flexShrink: 0,
+  // Riquadro icona: tessera scura con bordo rosa e riflesso del tramonto.
+  iconTile: (size = 44, radius = 12) => ({
+    width: size, height: size, borderRadius: radius, flexShrink: 0,
     display: "flex", alignItems: "center", justifyContent: "center",
-    background: tint(0.08),
-    border: `2px solid ${tint(0.55)}`,
-    boxShadow: `0 0 14px ${tint(0.18)}, inset 0 0 10px ${tint(0.08)}`,
+    background: `linear-gradient(150deg, ${tint(0.22)} 0%, rgba(155,77,255,.16) 100%)`,
+    border: `1.5px solid ${tint(0.5)}`,
+    boxShadow: `0 6px 18px rgba(5,2,20,.45), inset 0 1px 0 rgba(255,255,255,.08)`,
     color: ACCENT,
   }),
 };

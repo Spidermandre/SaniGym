@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import useTimer from "../hooks/useTimer.js";
 import Icon from "./Icon.jsx";
-import { S, T4, ACCENT, WARN, FONT_ARCADE, GLOW, tint, warnTint } from "../styles.js";
+import { S, T4, ACCENT, WARN, FONT_DISPLAY, GLOW, tint, warnTint } from "../styles.js";
 
 export default function RestTimer({ seconds, onDone }) {
   const { time, running, start, reset, done } = useTimer(seconds);
@@ -12,24 +12,30 @@ export default function RestTimer({ seconds, onDone }) {
   useEffect(() => { if (done && onDone) onDone(); }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
-      <div style={{ position: "relative", width: 132, height: 132 }}>
-        <svg width="132" height="132" viewBox="0 0 104 104" style={{ transform: "rotate(-90deg)" }}>
-          {/* corona a tacche, come un indicatore da cabinato */}
-          <circle cx="52" cy="52" r={r} fill="none" stroke={tint(0.2)} strokeWidth="8" strokeDasharray="3 2.24" />
+      <div style={{ position: "relative", width: 168, height: 168 }}>
+        <svg width="168" height="168" viewBox="0 0 104 104" style={{ transform: "rotate(-90deg)" }}>
+          <defs>
+            <linearGradient id="rest-sunset" x1="0" y1="0" x2="104" y2="104" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#ffd25c" />
+              <stop offset=".5" stopColor="#ff4fa3" />
+              <stop offset="1" stopColor="#9b4dff" />
+            </linearGradient>
+          </defs>
+          <circle cx="52" cy="52" r={r} fill="none" stroke="rgba(255,255,255,.08)" strokeWidth="7" />
           <circle cx="52" cy="52" r={r} fill="none"
-            stroke={color} strokeWidth="8" strokeLinecap="butt"
+            stroke={hot ? color : "url(#rest-sunset)"} strokeWidth="7" strokeLinecap="round"
             strokeDasharray={circ} strokeDashoffset={offset}
             style={{ transition: "stroke-dashoffset .25s linear", filter: `drop-shadow(0 0 5px ${hot ? warnTint(0.6) : tint(0.6)})` }} />
         </svg>
-        <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6 }}>
-          <span style={{ fontFamily: FONT_ARCADE, fontSize: 24, color, lineHeight: 1, textShadow: hot ? `0 0 8px ${warnTint(0.6)}` : GLOW }}>{time}</span>
-          <span style={{ fontFamily: FONT_ARCADE, fontSize: 8, color: T4, letterSpacing: ".1em" }}>SEC</span>
+        <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 2 }}>
+          <span style={{ fontFamily: FONT_DISPLAY, fontSize: 52, color: hot ? color : "#fff3f8", lineHeight: 1, textShadow: hot ? `0 0 8px ${warnTint(0.6)}` : GLOW }}>{time}</span>
+          <span style={{ fontFamily: FONT_DISPLAY, fontSize: 14, color: T4, letterSpacing: ".14em" }}>SEC</span>
         </div>
       </div>
       <div style={{ display: "flex", gap: 8 }}>
         {running
-          ? <button onClick={() => reset()} style={S.btnGhost}><Icon name="restart" size={12} /> Ricomincia</button>
-          : <button onClick={() => start()} style={S.btnGrad()}><Icon name="play" size={12} glow={false} /> Riavvia</button>}
+          ? <button onClick={() => reset()} style={S.btnGhost}><Icon name="restart" size={17} /> Ricomincia</button>
+          : <button onClick={() => start()} style={S.btnGrad()}><Icon name="play" size={18} glow={false} /> Riavvia</button>}
       </div>
     </div>
   );

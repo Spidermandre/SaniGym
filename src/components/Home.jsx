@@ -1,7 +1,14 @@
 import { useState } from "react";
 import { PROGRAM_META, BLOCK, SESSIONS, WEEK, SAFETY_RULES } from "../data/programma.js";
 import Icon, { iconForSession, iconForDay } from "./Icon.jsx";
-import { S, T1, T2, T3, T4, ACCENT, FONT_ARCADE, tint } from "../styles.js";
+import { S, T1, T2, T3, T4, ACCENT, ACCENT_GRAD, TEAL, FONT_DISPLAY, tint } from "../styles.js";
+
+// Scritta "poster": riempita col gradiente del tramonto, ombra netta sotto.
+const sunsetText = {
+  background: ACCENT_GRAD, WebkitBackgroundClip: "text", backgroundClip: "text",
+  color: "transparent", WebkitTextFillColor: "transparent",
+  filter: "drop-shadow(0 3px 0 rgba(26,8,38,.8)) drop-shadow(0 0 18px rgba(255,79,163,.35))",
+};
 
 export default function Home({ onSelect, week, setWeek, block }) {
   const [rulesOpen, setRulesOpen] = useState(false);
@@ -16,20 +23,20 @@ export default function Home({ onSelect, week, setWeek, block }) {
   return (
     <div style={S.page}>
       <div style={{ marginBottom: 24 }}>
-        <p style={{ fontSize: 13, color: T3, marginBottom: 8 }}>Il tuo allenamento personale</p>
-        <h1 style={{ fontSize: 28, fontWeight: 400, letterSpacing: 0, textShadow: "0 0 12px rgba(57,255,20,.6)", color: ACCENT }}>{PROGRAM_META.name}</h1>
-        <p style={{ color: T4, fontSize: 13, marginTop: 10 }}>{PROGRAM_META.subtitle}</p>
+        <p style={{ fontSize: 14, fontWeight: 600, color: TEAL, letterSpacing: ".04em", marginBottom: 4 }}>Il tuo allenamento personale</p>
+        <h1 style={{ fontSize: 58, lineHeight: 1, letterSpacing: ".01em", ...sunsetText, display: "inline-block", paddingBottom: 4 }}>{PROGRAM_META.name}</h1>
+        <p style={{ color: T3, fontSize: 14, marginTop: 6 }}>{PROGRAM_META.subtitle}</p>
       </div>
 
       {/* blocco 6 settimane */}
       <div style={{ ...S.glass, padding: "12px 12px 12px 16px", marginBottom: 22, display: "flex", alignItems: "center", gap: 10,
         ...(isDeload ? { background: tint(0.1), borderColor: tint(0.4) } : {}) }}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 13, fontWeight: 800, color: T1 }}>Settimana {week}/{maxWeek} · {block.label}</div>
-          <div style={{ fontSize: 12, fontWeight: 700, color: ACCENT, marginTop: 2 }}>
+          <div style={{ fontFamily: FONT_DISPLAY, fontSize: 17, letterSpacing: ".04em", textTransform: "uppercase", color: T1 }}>Settimana {week}/{maxWeek} · {block.label}</div>
+          <div style={{ fontSize: 13, fontWeight: 700, color: ACCENT, marginTop: 2 }}>
             RIR multi {block.rirMulti} · iso {block.rirIso}{isDeload ? ` · volume ${Math.round(block.volumeFactor * 100)} %` : ""}
           </div>
-          <p style={{ fontSize: 12, color: T3, lineHeight: 1.5, marginTop: 3 }}>{block.note}</p>
+          <p style={{ fontSize: 13, color: T3, lineHeight: 1.5, marginTop: 3 }}>{block.note}</p>
         </div>
         <div style={{ display: "flex", gap: 4, flexShrink: 0 }}>
           <button aria-label="Settimana precedente" onClick={() => setWeek(Math.max(1, week - 1))} disabled={week <= 1}
@@ -42,13 +49,14 @@ export default function Home({ onSelect, week, setWeek, block }) {
       {/* oggi */}
       <p style={S.sectionLabel}>Oggi — {todayCode}</p>
       {todaySess ? (
-        <div style={{ ...S.glass, padding: 22, marginBottom: 22, background: `linear-gradient(150deg, ${tint(0.14)}, rgba(0,0,0,0))`, borderColor: tint(0.38), cursor: "pointer" }}
+        <div style={{ ...S.glass, padding: 22, marginBottom: 22, position: "relative", overflow: "hidden", cursor: "pointer", borderColor: tint(0.5),
+          background: `radial-gradient(ellipse 80% 90% at 100% 0%, rgba(255,182,72,.32) 0%, rgba(255,79,163,.22) 40%, transparent 72%), linear-gradient(160deg, rgba(60,24,96,.8) 0%, rgba(20,10,46,.85) 100%)` }}
           onClick={() => onSelect(todaySess)}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
             <div style={{ minWidth: 0 }}>
               <div style={{ ...S.pill, marginBottom: 11 }}><Icon name={iconForSession(todaySess)} size={13} /> Oggi</div>
-              <h2 style={{ fontSize: 18, fontWeight: 400, lineHeight: 1.3, color: ACCENT }}>{todaySess.label}</h2>
-              <p style={{ color: T2, fontSize: 14, marginTop: 2 }}>{todaySess.subtitle}</p>
+              <h2 style={{ fontSize: 36, lineHeight: 1.05, ...sunsetText }}>{todaySess.label}</h2>
+              <p style={{ color: T2, fontSize: 16, fontWeight: 600, marginTop: 4 }}>{todaySess.subtitle}</p>
             </div>
             <div style={S.iconTile(60, 20)}><Icon name={iconForSession(todaySess)} size={32} /></div>
           </div>
@@ -60,7 +68,7 @@ export default function Home({ onSelect, week, setWeek, block }) {
         <div style={{ ...S.glass, padding: 22, marginBottom: 22, display: "flex", gap: 16, alignItems: "flex-start" }}>
           <div style={S.iconTile(52, 17)}><Icon name={isActiveRest ? "rest" : "off"} size={28} /></div>
           <div style={{ minWidth: 0 }}>
-            <h2 style={{ fontSize: 14, fontWeight: 400, lineHeight: 1.4, marginBottom: 8, color: ACCENT }}>{isActiveRest ? "Riposo attivo" : "Riposo completo"}</h2>
+            <h2 style={{ fontSize: 24, lineHeight: 1.1, marginBottom: 8, color: ACCENT }}>{isActiveRest ? "Riposo attivo" : "Riposo completo"}</h2>
             <p style={{ color: T3, fontSize: 13, lineHeight: 1.6 }}>
               {isActiveRest
                 ? "Esegui la routine di mobilità cervicale + nerve glide. Camminata o bici leggera in zona 2."
@@ -78,13 +86,13 @@ export default function Home({ onSelect, week, setWeek, block }) {
           const isToday = w.day === todayCode;
           return (
             <div key={i} style={{ ...S.glassSm, flex: "1 0 auto", minWidth: 44, padding: "9px 4px", textAlign: "center",
-              background: isToday ? tint(0.18) : "#000",
+              background: isToday ? `linear-gradient(170deg, ${tint(0.3)}, rgba(155,77,255,.2))` : "rgba(26,12,52,.55)",
               borderColor: isToday ? tint(0.55) : tint(0.22) }}>
-              <div style={{ fontSize: 9, fontWeight: isToday ? 800 : 600, color: isToday ? ACCENT : T4, marginBottom: 5 }}>{w.day}</div>
+              <div style={{ fontFamily: FONT_DISPLAY, fontSize: 13, letterSpacing: ".06em", color: isToday ? T1 : T4, marginBottom: 5 }}>{w.day}</div>
               <div style={{ height: 22, display: "flex", alignItems: "center", justifyContent: "center", color: s || isToday ? ACCENT : T3 }}>
                 <Icon name={iconForDay(w.sid)} size={19} />
               </div>
-              <div style={{ fontSize: 8, color: isToday ? T2 : T4, marginTop: 4, lineHeight: 1.3 }}>{s ? s.label : w.sid === "rest" ? "Attivo" : "Riposo"}</div>
+              <div style={{ fontSize: 10, fontWeight: 600, color: isToday ? T2 : T4, marginTop: 4, lineHeight: 1.3 }}>{s ? s.label : w.sid === "rest" ? "Attivo" : "Riposo"}</div>
             </div>
           );
         })}
@@ -96,9 +104,9 @@ export default function Home({ onSelect, week, setWeek, block }) {
         {SESSIONS.map((s) => (
           <div key={s.id} style={{ ...S.glass, padding: 16, cursor: "pointer" }} onClick={() => onSelect(s)}>
             <div style={{ ...S.iconTile(40, 13), marginBottom: 11 }}><Icon name={iconForSession(s)} size={22} /></div>
-            <div style={{ fontWeight: 800, fontSize: 15, color: ACCENT }}>{s.label}</div>
-            <div style={{ color: T4, fontSize: 10, fontWeight: 700, letterSpacing: ".05em", textTransform: "uppercase", margin: "2px 0 3px" }}>{s.day}</div>
-            <div style={{ color: T3, fontSize: 11, lineHeight: 1.4 }}>{s.subtitle}</div>
+            <div style={{ fontFamily: FONT_DISPLAY, fontSize: 22, letterSpacing: ".03em", textTransform: "uppercase", color: ACCENT }}>{s.label}</div>
+            <div style={{ color: TEAL, fontSize: 11, fontWeight: 700, letterSpacing: ".06em", textTransform: "uppercase", margin: "2px 0 3px" }}>{s.day}</div>
+            <div style={{ color: T3, fontSize: 13, lineHeight: 1.35 }}>{s.subtitle}</div>
           </div>
         ))}
       </div>
@@ -107,20 +115,20 @@ export default function Home({ onSelect, week, setWeek, block }) {
       <div style={{ ...S.glass, padding: 0, overflow: "hidden" }}>
         <button onClick={() => setRulesOpen((o) => !o)} aria-expanded={rulesOpen} aria-controls="regole-sicurezza"
           style={{ width: "100%", minHeight: 56, padding: "12px 16px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer",
-            background: "transparent", border: "none", color: T1, fontFamily: FONT_ARCADE, fontSize: 10, textAlign: "left" }}>
+            background: "transparent", border: "none", color: T1, fontFamily: "inherit", textAlign: "left" }}>
           <div style={S.iconTile(36, 12)}><Icon name="shield" size={19} /></div>
           <div style={{ flex: 1 }}>
-            <div style={{ fontSize: 14, fontWeight: 800, color: ACCENT }}>Regole di sicurezza</div>
-            <div style={{ fontSize: 11, color: T3 }}>{SAFETY_RULES.length} regole · valgono per ogni seduta</div>
+            <div style={{ fontFamily: FONT_DISPLAY, fontSize: 18, letterSpacing: ".04em", textTransform: "uppercase", color: ACCENT }}>Regole di sicurezza</div>
+            <div style={{ fontSize: 12, color: T3 }}>{SAFETY_RULES.length} regole · valgono per ogni seduta</div>
           </div>
           <span style={{ color: ACCENT, transform: rulesOpen ? "rotate(90deg)" : "none", transition: "transform .2s" }}><Icon name="chevR" size={18} /></span>
         </button>
         {rulesOpen && (
           <ol id="regole-sicurezza" style={{ listStyle: "none", padding: "0 16px 14px", margin: 0 }}>
             {SAFETY_RULES.map((r, i) => (
-              <li key={i} style={{ display: "flex", gap: 10, padding: "9px 0", borderTop: "1px solid rgba(57,255,20,.12)" }}>
+              <li key={i} style={{ display: "flex", gap: 10, padding: "9px 0", borderTop: `1px solid ${tint(0.15)}` }}>
                 <span style={{ flexShrink: 0, width: 22, height: 22, borderRadius: 7, background: tint(0.14), border: `1px solid ${tint(0.34)}`,
-                  color: ACCENT, fontSize: 11, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</span>
+                  color: ACCENT, fontSize: 12, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</span>
                 <span style={{ fontSize: 12.5, color: T2, lineHeight: 1.55 }}>{r}</span>
               </li>
             ))}

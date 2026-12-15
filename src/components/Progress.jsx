@@ -4,16 +4,16 @@ import useWeightLog, { fmtDate } from "../hooks/useWeightLog.js";
 import Icon, { iconForSession } from "./Icon.jsx";
 import VolumePage from "./VolumePage.jsx";
 import { fmtWeight } from "../lib/weights.js";
-import { S, T1, T2, T3, T4, ACCENT, WARN, INK, tint, FONT_ARCADE } from "../styles.js";
+import { S, T1, T2, T3, T4, ACCENT, ACCENT_GRAD, TEAL, WARN, INK, tint, FONT_DISPLAY } from "../styles.js";
 
 const SIDE_LABEL = { dx: "destro", sx: "sinistro" };
 
 function Delta({ value }) {
-  if (value == null) return <span style={{ fontSize: 11, color: T4 }}>prima volta</span>;
-  if (value === 0) return <span style={{ fontSize: 11, color: T3 }}>= stesso carico</span>;
+  if (value == null) return <span style={{ fontSize: 13, color: T4 }}>prima volta</span>;
+  if (value === 0) return <span style={{ fontSize: 13, color: T3 }}>= stesso carico</span>;
   const up = value > 0;
   return (
-    <span style={{ fontSize: 11, fontWeight: 700, color: up ? ACCENT : WARN }}>
+    <span style={{ fontSize: 13, fontWeight: 700, color: up ? TEAL : WARN }}>
       {up ? "▲" : "▼"} {up ? "+" : ""}{fmtWeight(value)} kg
     </span>
   );
@@ -24,22 +24,22 @@ function Row({ r }) {
     <div style={{ ...S.glass, padding: "13px 16px", marginBottom: 8 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 14, fontWeight: 700, color: T1, lineHeight: 1.3 }}>
+          <div style={{ fontSize: 16, fontWeight: 700, color: T1, lineHeight: 1.3 }}>
             {r.name}
-            {r.variant === "alt" && <span style={{ ...S.pill, marginLeft: 8, padding: "1px 8px", fontSize: 9 }}>alt</span>}
-            {r.side && <span style={{ ...S.pill, marginLeft: 8, padding: "1px 8px", fontSize: 9 }}>{SIDE_LABEL[r.side]}</span>}
+            {r.variant === "alt" && <span style={{ ...S.pill, marginLeft: 8, padding: "1px 8px", fontSize: 11 }}>alt</span>}
+            {r.side && <span style={{ ...S.pill, marginLeft: 8, padding: "1px 8px", fontSize: 11 }}>{SIDE_LABEL[r.side]}</span>}
           </div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 5, alignItems: "baseline" }}>
             <Delta value={r.prev ? r.last.weight - r.prev.weight : null} />
-            <span style={{ fontSize: 11, color: T4 }}>{fmtDate(r.last.date)} · {r.count} {r.count === 1 ? "sessione" : "sessioni"}</span>
+            <span style={{ fontSize: 13, color: T4 }}>{fmtDate(r.last.date)} · {r.count} {r.count === 1 ? "sessione" : "sessioni"}</span>
           </div>
-          <div style={{ fontSize: 11, color: T4, marginTop: 3 }}>
+          <div style={{ fontSize: 13, color: T4, marginTop: 3 }}>
             Max {fmtWeight(r.best)} kg{r.suggested ? ` · consigliato ${r.suggested}` : ""}
           </div>
         </div>
         <div style={{ textAlign: "right", flexShrink: 0 }}>
-          <div style={{ fontFamily: FONT_ARCADE, fontSize: 16, color: ACCENT, lineHeight: 1 }}>{fmtWeight(r.last.weight)}</div>
-          <div style={{ fontSize: 10, color: T4, letterSpacing: ".05em" }}>KG</div>
+          <div style={{ fontFamily: FONT_DISPLAY, fontSize: 32, color: ACCENT, lineHeight: 1 }}>{fmtWeight(r.last.weight)}</div>
+          <div style={{ fontFamily: FONT_DISPLAY, fontSize: 13, color: T4, letterSpacing: ".08em" }}>KG</div>
         </div>
       </div>
     </div>
@@ -105,22 +105,22 @@ export default function Progress({ week }) {
     const active = tab === key;
     return (
       <button key={key} onClick={() => setTab(key)} aria-pressed={active} style={{
-        flex: 1, minHeight: 44, borderRadius: 3, cursor: "pointer", fontSize: 10, fontWeight: 400,
-        display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontFamily: FONT_ARCADE,
+        flex: 1, minHeight: 44, borderRadius: 14, cursor: "pointer", fontSize: 16, fontWeight: 400, letterSpacing: ".05em", textTransform: "uppercase",
+        display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontFamily: FONT_DISPLAY,
         border: "none",
-        background: active ? ACCENT : "transparent",
-        boxShadow: active ? `0 0 14px ${tint(0.45)}` : "none",
+        background: active ? ACCENT_GRAD : "transparent",
+        boxShadow: active ? `0 6px 16px ${tint(0.35)}` : "none",
         color: active ? INK : T3,
-      }}><Icon name={icon} size={12} glow={!active} /> {label}</button>
+      }}><Icon name={icon} size={17} glow={!active} /> {label}</button>
     );
   };
 
   return (
     <div style={S.page}>
       <h1 style={S.h1}>Progressi</h1>
-      <p style={{ color: T3, fontSize: 13, marginBottom: 16 }}>Settimana {week}/{BLOCK.length} · {block.label}</p>
+      <p style={{ color: T3, fontSize: 15, marginBottom: 16 }}>Settimana {week}/{BLOCK.length} · {block.label}</p>
 
-      <div style={{ display: "flex", gap: 4, padding: 4, borderRadius: 6, background: "#000", border: `2px solid ${tint(0.4)}`, marginBottom: 18 }}>
+      <div style={{ display: "flex", gap: 4, padding: 4, borderRadius: 18, background: "rgba(16,8,38,.7)", border: `1.5px solid ${tint(0.3)}`, marginBottom: 18 }}>
         {segBtn("carichi", "Carichi", "progress")}
         {segBtn("volume", "Volume", "sets")}
       </div>
@@ -135,8 +135,8 @@ export default function Progress({ week }) {
               ["Ultimo", stats.lastDate ? fmtDate(stats.lastDate) : "—"],
             ].map(([k, v]) => (
               <div key={k} style={{ ...S.glassSm, flex: 1, textAlign: "center", padding: "12px 6px" }}>
-                <div style={{ fontSize: 10, fontWeight: 700, color: tint(0.85), textTransform: "uppercase", letterSpacing: ".05em", marginBottom: 3 }}>{k}</div>
-                <div style={{ fontFamily: FONT_ARCADE, fontSize: 13, color: ACCENT, lineHeight: 1.4 }}>{v}</div>
+                <div style={{ fontFamily: FONT_DISPLAY, fontSize: 12, color: TEAL, textTransform: "uppercase", letterSpacing: ".07em", marginBottom: 4 }}>{k}</div>
+                <div style={{ fontFamily: FONT_DISPLAY, fontSize: 24, color: ACCENT, lineHeight: 1.1 }}>{v}</div>
               </div>
             ))}
           </div>
@@ -144,8 +144,8 @@ export default function Progress({ week }) {
           {!sections.length && !archive.length && (
             <div style={{ ...S.glass, padding: 24, textAlign: "center" }}>
               <div style={{ ...S.iconTile(64, 20), margin: "0 auto 14px" }}><Icon name="progress" size={34} /></div>
-              <h2 style={{ fontSize: 13, lineHeight: 1.5, marginBottom: 10, color: ACCENT }}>Nessun carico registrato</h2>
-              <p style={{ fontSize: 13, color: T3, lineHeight: 1.6 }}>
+              <h2 style={{ fontSize: 24, lineHeight: 1.1, marginBottom: 10, color: ACCENT }}>Nessun carico registrato</h2>
+              <p style={{ fontSize: 14, color: T3, lineHeight: 1.55 }}>
                 Durante la sessione guidata regola il peso con <strong style={{ color: T2 }}>−</strong> e <strong style={{ color: T2 }}>+</strong>:
                 a ogni set completato viene salvato qui. Vedrai l'ultimo carico, la variazione rispetto alla volta prima e il tuo massimo.
               </p>
@@ -156,8 +156,8 @@ export default function Progress({ week }) {
             <div key={session.id} style={{ marginBottom: 22 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 10 }}>
                 <div style={S.iconTile(28, 9)}><Icon name={iconForSession(session)} size={16} /></div>
-                <div style={{ fontSize: 14, fontWeight: 800, color: ACCENT }}>{session.label}</div>
-                <div style={{ fontSize: 12, color: T4, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>· {session.subtitle}</div>
+                <div style={{ fontFamily: FONT_DISPLAY, fontSize: 20, letterSpacing: ".04em", textTransform: "uppercase", color: ACCENT }}>{session.label}</div>
+                <div style={{ fontSize: 14, color: T4, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>· {session.subtitle}</div>
               </div>
               {rows.map((r) => <Row key={r.key} r={r} />)}
             </div>
@@ -166,7 +166,7 @@ export default function Progress({ week }) {
           {archive.length > 0 && (
             <div style={{ marginBottom: 22 }}>
               <p style={{ ...S.sectionLabel, marginTop: 6 }}>Revisione precedente della scheda</p>
-              <p style={{ fontSize: 12, color: T4, marginBottom: 10, lineHeight: 1.5 }}>Carichi registrati con la Rev. 5. Dove un esercizio è rimasto uguale, la sessione guidata riparte da questi valori.</p>
+              <p style={{ fontSize: 13, color: T4, marginBottom: 10, lineHeight: 1.5 }}>Carichi registrati con la Rev. 5. Dove un esercizio è rimasto uguale, la sessione guidata riparte da questi valori.</p>
               {archive.map((r) => <Row key={r.key} r={r} />)}
             </div>
           )}

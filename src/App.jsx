@@ -9,7 +9,7 @@ import Icon from "./components/Icon.jsx";
 import useAltChoices from "./hooks/useAltChoices.js";
 import usePersistedState from "./hooks/usePersistedState.js";
 import { BLOCK } from "./data/programma.js";
-import { BG, BG_GRADIENT, T1, ACCENT, INK, FONT_BODY, FONT_ARCADE, tint } from "./styles.js";
+import { BG, BG_GRADIENT, T1, ACCENT_GRAD, INK, FONT_BODY, FONT_DISPLAY, tint } from "./styles.js";
 
 const NAV = [
   { key: "home", icon: "home", label: "Home" },
@@ -18,22 +18,21 @@ const NAV = [
   { key: "mobility", icon: "mobility", label: "Mobilità" },
 ];
 
-// Nero con un alone verde in alto e linee di scansione appena visibili, come un monitor CRT.
+// Notte indaco con il bagliore del tramonto che sale dall'alto.
 const bg = {
   position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none",
-  background: `
-    repeating-linear-gradient(180deg, rgba(57,255,20,.035) 0px, rgba(57,255,20,.035) 1px, transparent 1px, transparent 3px),
-    ${BG_GRADIENT}`,
+  background: BG_GRADIENT,
 };
 
-// Barra di navigazione: pannello nero con cornice verde; la voce attiva è piena.
+// Barra di navigazione: pannello scuro sfocato; la voce attiva prende il tramonto.
 const navBar = {
   position: "fixed", bottom: "max(18px, env(safe-area-inset-bottom))", left: "50%", transform: "translateX(-50%)",
-  display: "flex", gap: 4, padding: 5, zIndex: 90,
-  background: "#000",
-  border: `2px solid ${tint(0.7)}`,
-  borderRadius: 6,
-  boxShadow: `0 0 0 4px #000, 0 0 22px ${tint(0.3)}`,
+  display: "flex", gap: 4, padding: 6, zIndex: 90,
+  background: "rgba(16,8,38,.82)",
+  backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)",
+  border: `1.5px solid ${tint(0.35)}`,
+  borderRadius: 22,
+  boxShadow: `0 12px 34px rgba(5,2,20,.6), 0 0 24px ${tint(0.15)}`,
   maxWidth: "calc(100vw - 24px)",
 };
 
@@ -73,14 +72,14 @@ export default function App() {
                   onClick={() => { setNav(item.key); if (item.key !== "sessions") setSel(null); }}
                   style={{
                     display: "flex", flexDirection: "column", alignItems: "center", gap: 6,
-                    padding: "8px 6px 7px", borderRadius: 3, cursor: "pointer", minHeight: 52, minWidth: 64,
+                    padding: "8px 6px 7px", borderRadius: 16, cursor: "pointer", minHeight: 54, minWidth: 68,
                     border: "none",
-                    background: active ? ACCENT : "transparent",
-                    boxShadow: active ? `0 0 14px ${tint(0.5)}` : "none",
-                    color: active ? INK : tint(0.72),
-                    fontFamily: FONT_ARCADE, fontSize: 7, letterSpacing: 0,
+                    background: active ? ACCENT_GRAD : "transparent",
+                    boxShadow: active ? `0 6px 18px ${tint(0.4)}` : "none",
+                    color: active ? INK : "rgba(255,226,240,.7)",
+                    fontFamily: FONT_DISPLAY, fontSize: 12, letterSpacing: ".06em", textTransform: "uppercase",
                   }}>
-                  <Icon name={item.icon} size={24} glow={!active} />
+                  <Icon name={item.icon} size={22} glow={!active} />
                   {item.label}
                 </button>
               );
