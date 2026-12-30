@@ -23,12 +23,13 @@ npm run preview  # serve la build di produzione in locale
 Stack: Vite + React 18, JavaScript, nessuna libreria UI, nessun backend.
 Persistenza in `localStorage`: alternative scelte, settimana del blocco, peso di lavoro, registro carichi con storico.
 
-Tema "Vice Sunset": notte tropicale al tramonto. Sfondo indaco con il bagliore del sole
-che sale dall'alto, pannelli scuri sfocati con bordo rosa, pulsanti principali col gradiente
-del tramonto (giallo → arancio → rosa neon → viola) e turchese come secondo colore per
-etichette e dettagli. Caratteri *Anton* (titoli, etichette, numeri e pulsanti, maiuscolo) e
+Tema "Fight Night": serata di sport da combattimento. Sfondo nero da palazzetto con il
+faro rosso sopra il ring e righe oblique appena visibili, pannelli antracite ad angoli vivi
+con filo rosso a sinistra, pulsanti rossi tagliati a parallelogramma con testo bianco, oro
+da cintura di campione come secondo colore per etichette e dettagli, ombre piene spostate
+di lato. Caratteri *Anton* corsivo (titoli, etichette, numeri e pulsanti, maiuscolo) e
 *Barlow* (testi), entrambi SIL Open Font License dai pacchetti npm `@fontsource`, inclusi
-nella build. Icone lineari a tratto pieno colorate col gradiente del tramonto. Ogni tipologia
+nella build. Icone lineari a tratto pieno colorate col gradiente rosso. Ogni tipologia
 di seduta ha la sua icona: spinta (Upper A e C), trazione (Upper B), squat (Gambe), riposo
 attivo, riposo completo, mobilità pre e post. Colori e font in `src/styles.js`, icone in
 `src/components/Icon.jsx`.
@@ -99,12 +100,12 @@ src/
     useAltChoices.js         scelta alternativa per sessione + esercizio
     useWeightLog.js          registro storico: ultimo valore + storico per giorno
     useWorkingWeights.js     peso di lavoro corrente, salvato a ogni modifica
-  styles.js                  oggetto S (tema Vice Sunset), colori e font
+  styles.js                  oggetto S (tema Fight Night), colori e font
 public/
   manifest.webmanifest, sw.js
   icon.svg · apple-touch-icon.png (180) · icon-192.png · icon-512.png · icon-maskable-512.png
-  Icona: poster al tramonto (sole a strisce sull'orizzonte, mare, due palme) con l'atleta
-  in controluce che alza il bilanciere sopra la testa.
+  Icona: ring ottagonale rosso su nero con graffi obliqui e l'atleta bianco che alza
+  il bilanciere sopra la testa, ombra rossa piena di lato.
   Sorgente in scripts/icon-gen.py (genera gli SVG), PNG con scripts/icon-render.mjs (Chromium/Playwright).
 docs/RAZIONALE_SCIENTIFICO.md  perché la scheda è fatta così
 reference/SaniFit_rev4.jsx     versione precedente, riferimento visivo e funzionale

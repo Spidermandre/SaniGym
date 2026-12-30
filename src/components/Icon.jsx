@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { sessionKind } from "../lib/program.js";
 
-// Icone lineari 24×24 a tratto pieno e arrotondato, colorate con il gradiente del tramonto
+// Icone lineari 24×24 a tratto pieno e arrotondato, colorate con il gradiente rosso da ring
 // (giallo → rosa → viola). Con glow={false} prendono il colore del testo (currentColor),
 // per stare sopra i pulsanti pieni.
 // Tipologie di allenamento: push, pull, legs, rest (riposo attivo), off (riposo completo),
@@ -199,16 +199,15 @@ export default function Icon({ name, size = 22, glow = true, stroke = 2.1, style
       fill={FILLED.has(name) ? color : "none"} stroke={color} strokeWidth={stroke}
       strokeLinecap="round" strokeLinejoin="round"
       role={title ? "img" : undefined} aria-hidden={title ? undefined : true}
-      style={{ display: "block", flexShrink: 0, ...(glow ? { filter: "drop-shadow(0 0 4px rgba(255,79,163,.45))" } : {}), ...style }}
+      style={{ display: "block", flexShrink: 0, ...(glow ? { filter: "drop-shadow(1.5px 1.5px 0 rgba(110,0,16,.9))" } : {}), ...style }}
     >
       {title && <title>{title}</title>}
       {glow && (
         <defs>
           <linearGradient id={id} x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#ffd25c" />
-            <stop offset=".45" stopColor="#ff6f7d" />
-            <stop offset=".75" stopColor="#ff4fa3" />
-            <stop offset="1" stopColor="#b25cff" />
+            <stop offset="0" stopColor="#ff6a4d" />
+            <stop offset=".45" stopColor="#ff1f3d" />
+            <stop offset="1" stopColor="#c4001f" />
           </linearGradient>
         </defs>
       )}

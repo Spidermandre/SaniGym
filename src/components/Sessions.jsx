@@ -12,7 +12,7 @@ export default function Sessions({ onSelect }) {
           <div style={{ display: "flex", alignItems: "center", gap: 15 }}>
             <div style={S.iconTile(50, 15)}><Icon name={iconForSession(s)} size={26} /></div>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontFamily: FONT_DISPLAY, fontSize: 24, letterSpacing: ".03em", textTransform: "uppercase", color: ACCENT, lineHeight: 1.1 }}>{s.label}</div>
+              <div style={{ fontFamily: FONT_DISPLAY, fontStyle: "italic", fontSize: 24, letterSpacing: ".03em", textTransform: "uppercase", color: ACCENT, lineHeight: 1.1 }}>{s.label}</div>
               <div style={{ fontSize: 15, fontWeight: 600, color: T3, marginTop: 2 }}>{s.subtitle}</div>
               <div style={{ fontSize: 13, color: TEAL, marginTop: 3 }}>{s.day} · {s.exercises.length} esercizi · {s.tag}</div>
             </div>

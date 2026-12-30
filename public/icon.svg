@@ -1,66 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="SaniFit">
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="372" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#2a0f55"/>
-      <stop offset=".45" stop-color="#8a1f8f"/>
-      <stop offset=".78" stop-color="#ff4f8b"/>
-      <stop offset="1" stop-color="#ff9a52"/>
-    </linearGradient>
-    <linearGradient id="sun" x1="0" y1="120" x2="0" y2="372" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffe066"/>
-      <stop offset=".55" stop-color="#ffa64d"/>
-      <stop offset="1" stop-color="#ff4fa3"/>
-    </linearGradient>
-    <linearGradient id="sea" x1="0" y1="372" x2="0" y2="512" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#3a1460"/>
-      <stop offset="1" stop-color="#0c0920"/>
-    </linearGradient>
-    <linearGradient id="reflex" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#2ee6d6" stop-opacity="0"/>
-      <stop offset=".5" stop-color="#ff8fc4"/>
-      <stop offset="1" stop-color="#2ee6d6" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="halo" cx="256" cy="302" r="260" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffb648" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#ffb648" stop-opacity="0"/>
+    <radialGradient id="spot" cx="256" cy="-40" r="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5a0a14"/>
+      <stop offset=".55" stop-color="#1a0a0c"/>
+      <stop offset="1" stop-color="#050506"/>
     </radialGradient>
-    <mask id="sunStripes">
-      <rect width="512" height="512" fill="white"/>
-      <rect x="0" y="300" width="512" height="5" fill="black"/><rect x="0" y="322" width="512" height="8" fill="black"/><rect x="0" y="344" width="512" height="12" fill="black"/>
-    </mask>
+    <linearGradient id="ring" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff6a4d"/>
+      <stop offset=".5" stop-color="#ff1f3d"/>
+      <stop offset="1" stop-color="#b0001c"/>
+    </linearGradient>
     <clipPath id="frame"><rect width="512" height="512" rx="112"/></clipPath>
   </defs>
   <g clip-path="url(#frame)">
-    <rect width="512" height="372" fill="url(#sky)"/>
-    <rect width="512" height="372" fill="url(#halo)"/>
-    <circle cx="256" cy="332" r="168" fill="url(#sun)" mask="url(#sunStripes)"/>
-    <rect y="372" width="512" height="140" fill="url(#sea)"/>
-    <rect y="370" width="512" height="4" fill="#ffd25c" opacity=".85"/>
-    <rect x="131" y="386" width="250" height="4" rx="2" fill="url(#reflex)" opacity="0.9"/><rect x="161" y="404" width="190" height="4" rx="2" fill="url(#reflex)" opacity="0.75"/><rect x="186" y="422" width="140" height="4" rx="2" fill="url(#reflex)" opacity="0.6"/><rect x="208" y="440" width="96" height="4" rx="2" fill="url(#reflex)" opacity="0.5"/><rect x="226" y="458" width="60" height="4" rx="2" fill="url(#reflex)" opacity="0.4"/>
-    
-    <g transform="translate(18 0) scale(1 1)" fill="#1a0826">
-      <path d="M-6 512 C 4 430, 18 360, 46 300 L 58 304 C 34 364, 22 432, 18 512 Z"/>
-      <path d="M52 300 C 20 270, -20 268, -54 290 C -20 278, 14 286, 50 306 Z"/>
-      <path d="M52 300 C 30 250, -6 232, -44 236 C -8 246, 22 268, 46 306 Z"/>
-      <path d="M52 300 C 70 252, 104 236, 140 244 C 104 250, 78 272, 58 306 Z"/>
-      <path d="M52 300 C 86 278, 126 282, 156 308 C 120 296, 88 296, 56 308 Z"/>
-      <path d="M52 300 C 58 260, 50 226, 30 204 C 54 226, 66 262, 58 304 Z"/>
-    </g>
-    <g transform="translate(494 0) scale(-1 1)" fill="#1a0826">
-      <path d="M-6 512 C 4 430, 18 360, 46 300 L 58 304 C 34 364, 22 432, 18 512 Z"/>
-      <path d="M52 300 C 20 270, -20 268, -54 290 C -20 278, 14 286, 50 306 Z"/>
-      <path d="M52 300 C 30 250, -6 232, -44 236 C -8 246, 22 268, 46 306 Z"/>
-      <path d="M52 300 C 70 252, 104 236, 140 244 C 104 250, 78 272, 58 306 Z"/>
-      <path d="M52 300 C 86 278, 126 282, 156 308 C 120 296, 88 296, 56 308 Z"/>
-      <path d="M52 300 C 58 260, 50 226, 30 204 C 54 226, 66 262, 58 304 Z"/>
-    </g>
-    <g transform="translate(256 372) scale(0.66) translate(-256 -452)">
-    <g fill="none" stroke="#1a0826" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+    <rect width="512" height="512" fill="url(#spot)"/>
+    <path d="M330 -20 L364 -20 L164 532 L130 532 Z" fill="#ff1f3d" opacity="0.28"/><path d="M392 -20 L426 -20 L226 532 L192 532 Z" fill="#ff1f3d" opacity="0.42"/><path d="M454 -20 L488 -20 L288 532 L254 532 Z" fill="#ff1f3d" opacity="0.28"/>
+    <polygon points="440.8,332.5 332.5,440.8 179.5,440.8 71.2,332.5 71.2,179.5 179.5,71.2 332.5,71.2 440.8,179.5" fill="#0b0b0c" fill-opacity=".72" stroke="url(#ring)" stroke-width="18.0" stroke-linejoin="miter"/>
+    <polygon points="416.8,322.6 322.6,416.8 189.4,416.8 95.2,322.6 95.2,189.4 189.4,95.2 322.6,95.2 416.8,189.4" fill="none" stroke="#ff1f3d" stroke-opacity=".35" stroke-width="4.0"/>
+    <g transform="translate(256 262) scale(0.62) translate(-246 -264)">
+    <g fill="none" stroke="#8a0016" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
       <path d="M112 150H400"/>
       <path d="M96 96V204M416 96V204"/>
       <path d="M140 116V184M372 116V184" stroke-width="26"/>
       <path d="M192 150 226 254H286L320 150"/>
-      <circle cx="256" cy="198" r="31" fill="#1a0826" stroke="none"/>
+      <circle cx="256" cy="198" r="31" fill="#8a0016" stroke="none"/>
+      <path d="M256 254V346"/>
+      <path d="M256 346 206 392 218 452M256 346 306 392 294 452"/>
+    </g>
+    </g>
+    <g transform="translate(256 262) scale(0.62) translate(-256 -274)">
+    <g fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M112 150H400"/>
+      <path d="M96 96V204M416 96V204"/>
+      <path d="M140 116V184M372 116V184" stroke-width="26"/>
+      <path d="M192 150 226 254H286L320 150"/>
+      <circle cx="256" cy="198" r="31" fill="#ffffff" stroke="none"/>
       <path d="M256 254V346"/>
       <path d="M256 346 206 392 218 452M256 346 306 392 294 452"/>
     </g>

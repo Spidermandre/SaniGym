@@ -9,7 +9,7 @@ import Icon from "./components/Icon.jsx";
 import useAltChoices from "./hooks/useAltChoices.js";
 import usePersistedState from "./hooks/usePersistedState.js";
 import { BLOCK } from "./data/programma.js";
-import { BG, BG_GRADIENT, T1, ACCENT_GRAD, INK, FONT_BODY, FONT_DISPLAY, tint } from "./styles.js";
+import { BG, BG_GRADIENT, T1, ACCENT, ACCENT_GRAD, ACCENT_DEEP, INK, FONT_BODY, FONT_DISPLAY, slant } from "./styles.js";
 
 const NAV = [
   { key: "home", icon: "home", label: "Home" },
@@ -18,21 +18,22 @@ const NAV = [
   { key: "mobility", icon: "mobility", label: "Mobilità" },
 ];
 
-// Notte indaco con il bagliore del tramonto che sale dall'alto.
+// Palazzetto al buio, con il faro rosso sopra il ring.
 const bg = {
   position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none",
   background: BG_GRADIENT,
 };
 
-// Barra di navigazione: pannello scuro sfocato; la voce attiva prende il tramonto.
+// Barra di navigazione: lastra nera con filo rosso; la voce attiva è un tassello rosso obliquo.
 const navBar = {
   position: "fixed", bottom: "max(18px, env(safe-area-inset-bottom))", left: "50%", transform: "translateX(-50%)",
   display: "flex", gap: 4, padding: 6, zIndex: 90,
-  background: "rgba(16,8,38,.82)",
+  background: "rgba(12,12,14,.94)",
   backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)",
-  border: `1.5px solid ${tint(0.35)}`,
-  borderRadius: 22,
-  boxShadow: `0 12px 34px rgba(5,2,20,.6), 0 0 24px ${tint(0.15)}`,
+  border: "1px solid rgba(255,255,255,.1)",
+  borderTop: `2px solid ${ACCENT}`,
+  borderRadius: 4,
+  boxShadow: `0 12px 34px rgba(0,0,0,.7), 4px 4px 0 ${ACCENT_DEEP}`,
   maxWidth: "calc(100vw - 24px)",
 };
 
@@ -72,12 +73,12 @@ export default function App() {
                   onClick={() => { setNav(item.key); if (item.key !== "sessions") setSel(null); }}
                   style={{
                     display: "flex", flexDirection: "column", alignItems: "center", gap: 6,
-                    padding: "8px 6px 7px", borderRadius: 16, cursor: "pointer", minHeight: 54, minWidth: 68,
+                    padding: "8px 10px 7px", borderRadius: 0, cursor: "pointer", minHeight: 54, minWidth: 68,
                     border: "none",
                     background: active ? ACCENT_GRAD : "transparent",
-                    boxShadow: active ? `0 6px 18px ${tint(0.4)}` : "none",
-                    color: active ? INK : "rgba(255,226,240,.7)",
-                    fontFamily: FONT_DISPLAY, fontSize: 12, letterSpacing: ".06em", textTransform: "uppercase",
+                    clipPath: active ? slant(9) : "none",
+                    color: active ? INK : "rgba(236,236,240,.68)",
+                    fontFamily: FONT_DISPLAY, fontStyle: "italic", fontSize: 12, letterSpacing: ".06em", textTransform: "uppercase",
                   }}>
                   <Icon name={item.icon} size={22} glow={!active} />
                   {item.label}

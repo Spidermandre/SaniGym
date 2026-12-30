@@ -38,8 +38,8 @@ function Row({ r }) {
           </div>
         </div>
         <div style={{ textAlign: "right", flexShrink: 0 }}>
-          <div style={{ fontFamily: FONT_DISPLAY, fontSize: 32, color: ACCENT, lineHeight: 1 }}>{fmtWeight(r.last.weight)}</div>
-          <div style={{ fontFamily: FONT_DISPLAY, fontSize: 13, color: T4, letterSpacing: ".08em" }}>KG</div>
+          <div style={{ fontFamily: FONT_DISPLAY, fontStyle: "italic", fontSize: 32, color: ACCENT, lineHeight: 1 }}>{fmtWeight(r.last.weight)}</div>
+          <div style={{ fontFamily: FONT_DISPLAY, fontStyle: "italic", fontSize: 13, color: T4, letterSpacing: ".08em" }}>KG</div>
         </div>
       </div>
     </div>
@@ -105,8 +105,8 @@ export default function Progress({ week }) {
     const active = tab === key;
     return (
       <button key={key} onClick={() => setTab(key)} aria-pressed={active} style={{
-        flex: 1, minHeight: 44, borderRadius: 14, cursor: "pointer", fontSize: 16, fontWeight: 400, letterSpacing: ".05em", textTransform: "uppercase",
-        display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontFamily: FONT_DISPLAY,
+        flex: 1, minHeight: 44, borderRadius: 0, cursor: "pointer", fontSize: 16, fontWeight: 400, letterSpacing: ".05em", textTransform: "uppercase",
+        display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontFamily: FONT_DISPLAY, fontStyle: "italic",
         border: "none",
         background: active ? ACCENT_GRAD : "transparent",
         boxShadow: active ? `0 6px 16px ${tint(0.35)}` : "none",
@@ -120,7 +120,7 @@ export default function Progress({ week }) {
       <h1 style={S.h1}>Progressi</h1>
       <p style={{ color: T3, fontSize: 15, marginBottom: 16 }}>Settimana {week}/{BLOCK.length} · {block.label}</p>
 
-      <div style={{ display: "flex", gap: 4, padding: 4, borderRadius: 18, background: "rgba(16,8,38,.7)", border: `1.5px solid ${tint(0.3)}`, marginBottom: 18 }}>
+      <div style={{ display: "flex", gap: 4, padding: 4, borderRadius: 3, background: "rgba(14,14,16,.92)", border: "1px solid rgba(255,255,255,.1)", marginBottom: 18 }}>
         {segBtn("carichi", "Carichi", "progress")}
         {segBtn("volume", "Volume", "sets")}
       </div>
@@ -135,8 +135,8 @@ export default function Progress({ week }) {
               ["Ultimo", stats.lastDate ? fmtDate(stats.lastDate) : "—"],
             ].map(([k, v]) => (
               <div key={k} style={{ ...S.glassSm, flex: 1, textAlign: "center", padding: "12px 6px" }}>
-                <div style={{ fontFamily: FONT_DISPLAY, fontSize: 12, color: TEAL, textTransform: "uppercase", letterSpacing: ".07em", marginBottom: 4 }}>{k}</div>
-                <div style={{ fontFamily: FONT_DISPLAY, fontSize: 24, color: ACCENT, lineHeight: 1.1 }}>{v}</div>
+                <div style={{ fontFamily: FONT_DISPLAY, fontStyle: "italic", fontSize: 12, color: TEAL, textTransform: "uppercase", letterSpacing: ".07em", marginBottom: 4 }}>{k}</div>
+                <div style={{ fontFamily: FONT_DISPLAY, fontStyle: "italic", fontSize: 24, color: ACCENT, lineHeight: 1.1 }}>{v}</div>
               </div>
             ))}
           </div>
@@ -156,7 +156,7 @@ export default function Progress({ week }) {
             <div key={session.id} style={{ marginBottom: 22 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 10 }}>
                 <div style={S.iconTile(28, 9)}><Icon name={iconForSession(session)} size={16} /></div>
-                <div style={{ fontFamily: FONT_DISPLAY, fontSize: 20, letterSpacing: ".04em", textTransform: "uppercase", color: ACCENT }}>{session.label}</div>
+                <div style={{ fontFamily: FONT_DISPLAY, fontStyle: "italic", fontSize: 20, letterSpacing: ".04em", textTransform: "uppercase", color: ACCENT }}>{session.label}</div>
                 <div style={{ fontSize: 14, color: T4, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>· {session.subtitle}</div>
               </div>
               {rows.map((r) => <Row key={r.key} r={r} />)}
