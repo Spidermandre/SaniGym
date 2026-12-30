@@ -116,7 +116,8 @@ export const S = {
     display: "flex", alignItems: "center", gap: 10,
   },
   h1: { ...label, fontSize: 36, lineHeight: 1.02, letterSpacing: ".02em", marginBottom: 8, color: T1, textShadow: GLOW },
-  page: { padding: "22px 16px 116px", overflowY: "auto" },
+  // In alto lascia spazio alla Dynamic Island / notch (safe area) più un margine.
+  page: { padding: "22px 16px 116px", paddingTop: "calc(env(safe-area-inset-top, 0px) + 18px)", overflowY: "auto" },
   // Riquadro icona: tassello nero con bordo rosso e ombra piena di lato.
   iconTile: (size = 44, radius = 4) => ({
     width: size, height: size, borderRadius: Math.min(radius, 6), flexShrink: 0,

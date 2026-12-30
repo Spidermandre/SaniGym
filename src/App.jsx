@@ -24,6 +24,14 @@ const bg = {
   background: BG_GRADIENT,
 };
 
+// Fascia sotto la barra di stato (Dynamic Island / notch): il contenuto che scorre
+// passa sotto un velo nero invece di finire dietro l'isola. Alta 0 dove non c'è safe area.
+const statusVeil = {
+  position: "fixed", top: 0, left: 0, right: 0, zIndex: 300, pointerEvents: "none",
+  height: "env(safe-area-inset-top, 0px)",
+  background: `linear-gradient(180deg, ${BG} 0%, ${BG} 70%, rgba(10,10,11,.85) 100%)`,
+};
+
 // Barra di navigazione: lastra nera con filo rosso; la voce attiva è un tassello rosso obliquo.
 const navBar = {
   position: "fixed", bottom: "max(18px, env(safe-area-inset-bottom))", left: "50%", transform: "translateX(-50%)",
@@ -54,6 +62,7 @@ export default function App() {
   return (
     <div style={{ minHeight: "100vh", background: BG, position: "relative", fontFamily: FONT_BODY, color: T1 }}>
       <div style={bg} />
+      <div style={statusVeil} aria-hidden="true" />
       {workout && <WorkoutMode session={alts.resolveSession(workout)} block={block} onExit={exitWorkout} />}
       {!workout && (
         <div style={{ position: "relative", zIndex: 1, minHeight: "100vh" }}>

@@ -11,10 +11,10 @@ export default function SessionDetail({ session, alts, onBack, onStart }) {
       {/* header: faro rosso sul ring, righe oblique e l'icona di tipologia */}
       <div style={{
         background: `radial-gradient(circle at 88% 0%, ${tint(0.45)} 0%, ${tint(0.16)} 30%, transparent 60%), repeating-linear-gradient(-55deg, rgba(255,255,255,.03) 0 3px, transparent 3px 16px), linear-gradient(175deg, #2a0d12 0%, ${BG_TOP} 45%, #0d0d0f 100%)`,
-        padding: "52px 20px 30px", position: "relative",
+        padding: "52px 20px 30px", paddingTop: "max(52px, calc(env(safe-area-inset-top, 0px) + 16px))", position: "relative",
         clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 22px), 0 100%)",
       }}>
-        <div style={{ position: "absolute", right: 18, top: 50, ...S.iconTile(76, 22) }}>
+        <div style={{ position: "absolute", right: 18, top: "max(50px, calc(env(safe-area-inset-top, 0px) + 14px))", ...S.iconTile(76, 22) }}>
           <Icon name={iconForSession(session)} size={42} />
         </div>
         <div style={{ position: "relative", zIndex: 1 }}>
